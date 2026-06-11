@@ -1,0 +1,19 @@
+======================================================================
+  SecureSDLC — AI Security Review Report (All SDLC Phases)
+  Generated : 2026-06-11 21:53:26 UTC
+  Total findings: 4 | Confirmed: 0
+======================================================================
+
+── CODE_REVIEW PHASE ──
+----------------------------------------
+  Skills Engine:
+  [SK-002] Hardcoded Secret Detector — Pattern detected: hardcoded keys, passwords, tokens in source
+  Fix: Use environment variables or secrets manager: os.environ.get('SECRET_KEY')
+  [SK-003] HTTP (Not HTTPS) Detector — Pattern detected: unencrypted HTTP connections
+  Fix: Always use HTTPS for external communications. Enforce in network policy.
+  [SK-004] Sensitive Data in Logs Detector — Pattern detected: PII or secrets logged in plaintext
+  Fix: Never log sensitive data. Mask or redact before logging.
+  [SK-005] Path Traversal Detector — Pattern detected: unsanitized file paths from user input
+  Fix: Validate path with os.path.abspath() and ensure it starts with expected base dir.
+
+======================================================================
